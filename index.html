@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta id="meta-description" name="description" content="Sergio Casanova — Ingeniero de Sistemas, Desarrollador Android y entusiasta Full-Stack. Construyendo soluciones móviles y en la nube desde Bogotá, Colombia.">
+  <meta name="keywords" content="Sergio Casanova, Desarrollador Android, Ingeniero de Sistemas, Kotlin, React, Full-Stack, Portafolio, Bogotá">
+  <meta name="author" content="Sergio Casanova">
+  <meta name="robots" content="index, follow">
+  <meta id="meta-og-title" property="og:title" content="Sergio Casanova | Ingeniero de Sistemas & Desarrollador Android">
+  <meta id="meta-og-desc" property="og:description" content="Estudiante de Ingeniería de Sistemas con experiencia en desarrollo Android, troubleshooting en la nube y soluciones full-stack.">
+  <meta property="og:type" content="website">
+  <title id="page-title">Sergio Casanova | Ingeniero de Sistemas & Desarrollador Android</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { dark: '#0B0F19' },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { background-color: #0B0F19; color: #E2E8F0; }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #10B981 0%, #06B6D4 50%, #3B82F6 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .text-gradient-subtle {
+      background: linear-gradient(135deg, #34D399 0%, #22D3EE 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .glass {
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .glass-strong {
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    }
+    .glass-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform, box-shadow;
+    }
+    .glass-hover:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(16,185,129,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px -15px rgba(16,185,129,0.3);
+    }
+
+    .card-depth {
+      transition: all 0.3s ease-out;
+      will-change: transform, box-shadow;
+    }
+    .card-depth:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px -15px rgba(16,185,129,0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+      box-shadow: 0 0 24px rgba(16,185,129,0.35);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      border-color: rgba(16,185,129,0.5);
+      background: rgba(16,185,129,0.08);
+      transform: translateY(-1px);
+    }
+
+    .nav-link { position: relative; transition: color 0.3s ease; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+      background: linear-gradient(90deg, #10B981, #06B6D4); transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #10B981; }
+    .nav-link:hover::after { width: 100%; }
+
+    .lang-toggle { transition: all 0.3s ease; }
+    .lang-toggle .lang-active {
+      background: rgba(16,185,129,0.2);
+      color: #34D399;
+      border: 1px solid rgba(16,185,129,0.35);
+    }
+
+    .timeline-track {
+      background: linear-gradient(180deg, rgba(16,185,129,0.4) 0%, rgba(6,182,212,0.3) 50%, rgba(59,130,246,0.2) 100%);
+    }
+
+    .featured-job {
+      background: rgba(16,185,129,0.06);
+      border: 1px solid rgba(16,185,129,0.35) !important;
+      box-shadow: 0 0 40px rgba(16,185,129,0.12), inset 0 1px 0 rgba(255,255,255,0.06);
+      transform: scale(1.02);
+    }
+    .featured-job:hover {
+      border-color: rgba(16,185,129,0.55) !important;
+      box-shadow: 0 0 50px rgba(16,185,129,0.2), 0 10px 40px -15px rgba(16,185,129,0.35);
+      transform: scale(1.02) translateY(-4px);
+    }
+
+    .profile-glow {
+      background: linear-gradient(to top right, rgba(16,185,129,0.25), rgba(59,130,246,0.25));
+      filter: blur(48px);
+    }
+
+    .profile-frame {
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      padding: 3px;
+    }
+
+    .profile-img {
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    .badge {
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); color: #34D399;
+    }
+    .badge-blue {
+      background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); color: #60A5FA;
+    }
+    .badge-cyan {
+      background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.25); color: #22D3EE;
+    }
+
+    .tech-badge {
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      transition: all 0.3s ease-out;
+      will-change: transform, box-shadow;
+    }
+    .tech-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px -15px rgba(16,185,129,0.3);
+    }
+    .tech-badge i, .tech-badge .devicon { font-size: 0.875rem; }
+
+    .skill-bar { background: rgba(255,255,255,0.06); }
+    .skill-fill { background: linear-gradient(90deg, #10B981, #06B6D4); }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0F19; }
+    ::-webkit-scrollbar-thumb { background: rgba(16,185,129,0.4); border-radius: 3px; }
+
+    #mobile-menu { transition: opacity 0.3s ease, transform 0.3s ease; }
+    #mobile-menu.hidden-menu { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+    #mobile-menu.visible-menu { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    .social-icon { transition: all 0.3s ease; }
+    .social-icon:hover { color: #10B981; transform: translateY(-2px); }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+  <!-- Ambient Background -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] top-[-10%] left-[-5%] animate-pulse-slow"></div>
+    <div class="absolute w-80 h-80 bg-cyan-500/8 rounded-full blur-[120px] top-[20%] right-[-5%] animate-float"></div>
+    <div class="absolute w-72 h-72 bg-blue-500/8 rounded-full blur-[120px] bottom-[10%] left-[30%] animate-pulse-slow" style="animation-delay:2s;"></div>
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.02%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <nav class="glass border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <a href="#home" class="flex items-center gap-2 group">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center">
+              <span class="text-white font-bold text-sm">SC</span>
+            </div>
+            <span class="font-semibold text-white group-hover:text-emerald-400 transition-colors hidden sm:block">Sergio Casanova</span>
+          </a>
+
+          <div class="hidden md:flex items-center gap-6">
+            <a href="#home" class="nav-link text-sm text-slate-300 font-medium" data-i18n="nav.home">Inicio</a>
+            <a href="#experience" class="nav-link text-sm text-slate-300 font-medium" data-i18n="nav.experience">Experiencia</a>
+            <a href="#projects" class="nav-link text-sm text-slate-300 font-medium" data-i18n="nav.projects">Proyectos</a>
+            <a href="#skills" class="nav-link text-sm text-slate-300 font-medium" data-i18n="nav.skills">Habilidades</a>
+            <a href="#contact" class="nav-link text-sm text-slate-300 font-medium" data-i18n="nav.contact">Contacto</a>
+
+            <button id="lang-toggle" class="lang-toggle glass flex items-center gap-1 rounded-lg p-1 text-xs font-semibold" aria-label="Toggle language">
+              <span id="lang-es" class="lang-active px-2.5 py-1 rounded-md transition-all">ES</span>
+              <span class="text-slate-600">/</span>
+              <span id="lang-en" class="px-2.5 py-1 rounded-md text-slate-400 transition-all">EN</span>
+            </button>
+
+            <a href="#" onclick="downloadCV(event)" class="btn-primary text-sm font-medium text-white px-4 py-2 rounded-lg flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span data-i18n="nav.downloadCV">Descargar CV</span>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-2 md:hidden">
+            <button id="lang-toggle-mobile" class="lang-toggle glass flex items-center gap-1 rounded-lg p-1 text-xs font-semibold" aria-label="Toggle language">
+              <span id="lang-es-mobile" class="lang-active px-2 py-1 rounded-md">ES</span>
+              <span class="text-slate-600">/</span>
+              <span id="lang-en-mobile" class="px-2 py-1 rounded-md text-slate-400">EN</span>
+            </button>
+            <button id="menu-toggle" class="p-2 rounded-lg glass text-slate-300 hover:text-emerald-400 transition-colors" aria-label="Toggle menu">
+              <i data-lucide="menu" id="menu-icon" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden-menu md:hidden glass border-t border-white/10">
+        <div class="px-4 py-4 space-y-1">
+          <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-white/5 text-sm font-medium" data-i18n="nav.home">Inicio</a>
+          <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-white/5 text-sm font-medium" data-i18n="nav.experience">Experiencia</a>
+          <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-white/5 text-sm font-medium" data-i18n="nav.projects">Proyectos</a>
+          <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-white/5 text-sm font-medium" data-i18n="nav.skills">Habilidades</a>
+          <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-white/5 text-sm font-medium" data-i18n="nav.contact">Contacto</a>
+          <a href="#" onclick="downloadCV(event)" class="btn-primary block text-center text-sm font-medium text-white px-4 py-3 rounded-lg mt-2" data-i18n="nav.downloadCV">Descargar CV</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- Hero -->
+    <section id="home" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+      <div class="absolute bg-emerald-500/10 w-72 h-72 rounded-full blur-[120px] top-10 left-10 -z-10 pointer-events-none"></div>
+      <div class="absolute bg-blue-500/10 w-96 h-96 rounded-full blur-[120px] bottom-10 right-10 -z-10 pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+          <!-- Profile — mobile first (centered), desktop right -->
+          <div class="reveal reveal-delay-2 order-first lg:order-last flex justify-center lg:justify-end">
+            <div class="relative">
+              <div class="profile-glow absolute inset-0 rounded-full scale-110 -z-10"></div>
+              <div class="profile-frame rounded-[2rem] lg:rounded-[2.5rem] shadow-2xl shadow-emerald-500/10">
+                <div class="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-[1.85rem] lg:rounded-[2.35rem] overflow-hidden glass-strong">
+                  <img src="me.png" alt="Sergio Casanova" class="profile-img w-full h-full" width="320" height="320">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/60 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+              </div>
+              <div class="absolute -top-3 -right-3 glass rounded-xl px-3 py-2 flex items-center gap-2 shadow-lg">
+                <i class="devicon-android-plain colored text-base"></i>
+                <span class="text-xs text-slate-300 font-medium" data-i18n="hero.androidDev">Dev Android</span>
+              </div>
+              <div class="absolute -bottom-3 -left-3 glass rounded-xl px-3 py-2 flex items-center gap-2 shadow-lg">
+                <i class="devicon-react-original colored text-base"></i>
+                <span class="text-xs text-slate-300 font-medium" data-i18n="hero.fullStack">Full-Stack</span>
+              </div>
+              <div class="absolute -bottom-5 right-4 glass-strong rounded-xl px-4 py-2.5 text-center shadow-lg">
+                <p class="text-lg font-bold text-white">3+</p>
+                <p class="text-[10px] text-slate-400 uppercase tracking-wider" data-i18n="hero.yearsExp">Años de exp.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal order-last lg:order-first text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-sm text-emerald-400 font-medium" data-i18n="hero.available">Disponible para oportunidades</span>
+            </div>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4">
+              <span class="text-gradient">Sergio Casanova</span>
+            </h1>
+
+            <p class="text-xl sm:text-2xl text-slate-300 font-light mb-6 leading-relaxed" data-i18n-html="hero.subtitle">
+              Ingeniero de Sistemas | <span class="text-gradient-subtle font-medium">Desarrollador Android</span> & Entusiasta Full-Stack
+            </p>
+
+            <p class="text-slate-400 text-base sm:text-lg leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0" data-i18n="hero.bio">
+              Estudiante de Ingeniería de Sistemas en sus últimos semestres con sólida experiencia en desarrollo Android (sistemas POS y plataformas bancarias), troubleshooting en la nube de alta disponibilidad e infraestructura TI. Inglés C1 con enfoque en construir soluciones móviles y Full-Stack robustas.
+            </p>
+
+            <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+              <a href="#projects" class="btn-primary inline-flex items-center gap-2 text-white font-medium px-6 py-3 rounded-xl">
+                <i data-lucide="briefcase" class="w-4 h-4"></i>
+                <span data-i18n="hero.viewWork">Ver Mi Trabajo</span>
+              </a>
+              <a href="#contact" class="btn-outline inline-flex items-center gap-2 text-slate-300 font-medium px-6 py-3 rounded-xl">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span data-i18n="hero.getInTouch">Contáctame</span>
+              </a>
+            </div>
+
+            <div class="flex items-center gap-6 mt-10 justify-center lg:justify-start">
+              <a href="https://github.com/chechoct2-hue" target="_blank" rel="noopener noreferrer" class="social-icon text-slate-400" aria-label="GitHub">
+                <i class="fa-brands fa-github text-xl"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/sergio-casanova-torrado/" target="_blank" rel="noopener noreferrer" class="social-icon text-slate-400" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin text-xl"></i>
+              </a>
+              <a href="mailto:chechoct2@gmail.com" class="social-icon text-slate-400" aria-label="Email">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="py-24 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center mb-16">
+          <span class="badge text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider" data-i18n="exp.label">Carrera</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-4 mb-4" data-i18n="exp.title">Experiencia Laboral</h2>
+          <p class="text-slate-400 max-w-2xl mx-auto" data-i18n="exp.subtitle">Construyendo sistemas confiables en móvil, nube e infraestructura empresarial.</p>
+        </div>
+
+        <div class="relative max-w-3xl mx-auto">
+          <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px timeline-track md:-translate-x-1/2 opacity-60"></div>
+
+          <div class="space-y-10">
+            <!-- Job 1 — Featured -->
+            <div class="reveal relative pl-12 md:pl-0 md:flex md:justify-end">
+              <div class="absolute left-4 md:left-1/2 top-8 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0B0F19] md:-translate-x-1/2 shadow-[0_0_12px_rgba(16,185,129,0.6)] z-10"></div>
+              <div class="md:w-[calc(50%-2rem)] md:pr-8">
+                <div class="glass glass-hover featured-job rounded-2xl p-6 border border-slate-800">
+                  <span class="badge text-xs px-3 py-1 rounded-full font-medium mb-3 inline-block">Nov 2024 — Dic 2025</span>
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center flex-shrink-0">
+                      <i class="devicon-android-plain colored text-lg"></i>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-1">
+                        <h3 class="text-lg font-semibold text-white" data-i18n="exp.job1.title">Desarrollador Android</h3>
+                        <span class="badge text-[10px] px-2 py-0.5 rounded-full" data-i18n="exp.job1.badge">Actual</span>
+                      </div>
+                      <p class="text-emerald-400 text-sm font-medium mb-3">Tata Consultancy Services</p>
+                      <ul class="text-slate-400 text-sm space-y-2 leading-relaxed">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0"></i><span data-i18n="exp.job1.b1">Desarrollé y mantuve aplicaciones Android para sistemas POS y plataformas bancarias.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0"></i><span data-i18n="exp.job1.b2">Optimicé estabilidad, tiempos de respuesta y uptime en entornos de producción.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0"></i><span data-i18n="exp.job1.b3">Integré APIs REST seguras para validación de transacciones y sincronización con backend financiero.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0"></i><span data-i18n="exp.job1.b4">Trabajé bajo metodología Agile (Scrum) usando Git.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="reveal reveal-delay-1 relative pl-12 md:pl-0 md:flex">
+              <div class="absolute left-4 md:left-1/2 top-8 w-3 h-3 rounded-full bg-cyan-400 border-2 border-[#0B0F19] md:-translate-x-1/2 z-10"></div>
+              <div class="md:w-[calc(50%-2rem)] md:pl-8">
+                <div class="glass glass-hover rounded-2xl p-6 border border-slate-800">
+                  <span class="badge-blue text-xs px-3 py-1 rounded-full font-medium mb-3 inline-block">Ene 2023 — Jun 2024</span>
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="headphones" class="w-5 h-5 text-cyan-400"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-semibold text-white mb-1" data-i18n="exp.job2.title">Ingeniero de Soporte Técnico Tier 2</h3>
+                      <p class="text-cyan-400 text-sm font-medium mb-3">Sutherland</p>
+                      <ul class="text-slate-400 text-sm space-y-2 leading-relaxed">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0"></i><span data-i18n="exp.job2.b1">Soporte avanzado Tier 2 para plataformas de video-telemática Lytx y dashcams inteligentes IoT/GPS conectados a la nube para flotas en EE.UU.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0"></i><span data-i18n="exp.job2.b2">Analicé logs de servidores/dispositivos y resolví incidentes críticos bajo estrictas métricas SLA.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="reveal reveal-delay-2 relative pl-12 md:pl-0 md:flex md:justify-end">
+              <div class="absolute left-4 md:left-1/2 top-8 w-3 h-3 rounded-full bg-blue-400 border-2 border-[#0B0F19] md:-translate-x-1/2 z-10"></div>
+              <div class="md:w-[calc(50%-2rem)] md:pr-8">
+                <div class="glass glass-hover rounded-2xl p-6 border border-slate-800">
+                  <span class="badge-cyan text-xs px-3 py-1 rounded-full font-medium mb-3 inline-block">Jul 2020 — Dic 2020</span>
+                  <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
+                      <i class="devicon-android-plain colored text-lg"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-semibold text-white mb-1" data-i18n="exp.job3.title">Pasante Desarrollador Android</h3>
+                      <p class="text-blue-400 text-sm font-medium mb-3">GMS Seguridad e Información</p>
+                      <ul class="text-slate-400 text-sm space-y-2 leading-relaxed">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i><span data-i18n="exp.job3.b1">Mantuve apps Android operativas internas y módulos transaccionales.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i><span data-i18n="exp.job3.b2">Realicé debugging, pruebas de validación y colaboré estrechamente con equipos QA usando Git.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-24 relative overflow-hidden">
+      <div class="absolute bg-emerald-500/10 w-80 h-80 rounded-full blur-[120px] top-20 right-0 -z-10 pointer-events-none"></div>
+      <div class="absolute bg-cyan-500/8 w-72 h-72 rounded-full blur-[120px] bottom-10 left-10 -z-10 pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center mb-16">
+          <span class="badge text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider" data-i18n="proj.label">Portafolio</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-4 mb-4" data-i18n="proj.title">Proyectos Freelance e Independientes</h2>
+          <p class="text-slate-400 max-w-2xl mx-auto" data-i18n="proj.subtitle">Desarrollos personales y freelance enfocados en soluciones móviles de grado producción.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="reveal glass card-depth rounded-2xl p-6 flex flex-col border border-slate-800/80">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4">
+              <i data-lucide="trending-up" class="w-6 h-6 text-emerald-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">FinTrack Mobile Dashboard</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-grow" data-i18n="proj.p1.desc">Aplicación Android financiera ligera y segura para monitoreo de gastos personales y presupuesto predictivo. Construida con Kotlin y Jetpack Compose, con gráficos interactivos en tiempo real, almacenamiento local encriptado y reportes PDF mensuales automatizados.</p>
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="tech-badge badge text-xs px-2.5 py-1 rounded-full font-medium"><i class="devicon-kotlin-plain colored"></i> Kotlin</span>
+              <span class="tech-badge badge text-xs px-2.5 py-1 rounded-full font-medium"><i class="devicon-android-plain colored"></i> Jetpack Compose</span>
+              <span class="tech-badge badge-blue text-xs px-2.5 py-1 rounded-full font-medium"><i data-lucide="database" class="w-3 h-3"></i> <span data-i18n="proj.p1.tag3">BD Encriptada</span></span>
+            </div>
+          </article>
+
+          <article class="reveal reveal-delay-1 glass card-depth rounded-2xl p-6 flex flex-col border border-slate-800/80">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-4">
+              <i data-lucide="scan-barcode" class="w-6 h-6 text-cyan-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">SmartPOS Inventory Companion</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-grow" data-i18n="proj.p2.desc">App Android freelance que se empareja con hardware POS retail vía Bluetooth/UHF. Permite a pequeños negocios realizar auditorías de inventario en tiempo real, escaneo de códigos de barras con cámara y alertas automáticas de stock bajo en la nube.</p>
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="tech-badge badge text-xs px-2.5 py-1 rounded-full font-medium"><i class="devicon-android-plain colored"></i> Android</span>
+              <span class="tech-badge badge-cyan text-xs px-2.5 py-1 rounded-full font-medium"><i data-lucide="bluetooth" class="w-3 h-3"></i> Bluetooth/UHF</span>
+              <span class="tech-badge badge-blue text-xs px-2.5 py-1 rounded-full font-medium"><i data-lucide="cloud" class="w-3 h-3"></i> <span data-i18n="proj.p2.tag3">Alertas Cloud</span></span>
+            </div>
+          </article>
+
+          <article class="reveal reveal-delay-2 glass card-depth rounded-2xl p-6 flex flex-col border border-slate-800/80 md:col-span-2 lg:col-span-1">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-4">
+              <i data-lucide="workflow" class="w-6 h-6 text-blue-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">TaskFlow Automation Sync</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-grow" data-i18n="proj.p3.desc">Herramienta full-stack ligera que captura triggers del sistema Android local y los sincroniza con webhooks, automatizando tareas de registro administrativo para contratistas independientes.</p>
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="tech-badge badge text-xs px-2.5 py-1 rounded-full font-medium"><i class="devicon-android-plain colored"></i> Android</span>
+              <span class="tech-badge badge-blue text-xs px-2.5 py-1 rounded-full font-medium"><i data-lucide="webhook" class="w-3 h-3"></i> Webhooks</span>
+              <span class="tech-badge badge-cyan text-xs px-2.5 py-1 rounded-full font-medium"><i class="devicon-react-original colored"></i> Full-Stack</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center mb-16">
+          <span class="badge text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider" data-i18n="edu.label">Académico</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-4 mb-4" data-i18n="edu.title">Educación</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div class="reveal glass glass-hover rounded-2xl p-6 border border-slate-800/80">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="book-open" class="w-5 h-5 text-emerald-400"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-white mb-1" data-i18n="edu.e1.title">Ingeniería de Sistemas</h3>
+                <p class="text-emerald-400 text-sm font-medium mb-2" data-i18n="edu.e1.status">Últimos Semestres</p>
+                <p class="text-slate-400 text-sm">Corporación Universitaria Minuto de Dios</p>
+                <span class="badge text-xs px-2.5 py-1 rounded-full font-medium mt-3 inline-block" data-i18n="edu.e1.date">2022 — Presente</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-1 glass glass-hover rounded-2xl p-6 border border-slate-800/80">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="cable" class="w-5 h-5 text-cyan-400"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-white mb-1" data-i18n="edu.e2.title">Técnico en Mantenimiento de Equipos de Cómputo y Cableado Estructurado</h3>
+                <p class="text-slate-400 text-sm">SENA</p>
+                <span class="badge-cyan text-xs px-2.5 py-1 rounded-full font-medium mt-3 inline-block">2019 — 2021</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center mb-16">
+          <span class="badge text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider" data-i18n="skills.label">Experiencia</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-4 mb-4" data-i18n="skills.title">Habilidades Técnicas</h2>
+          <p class="text-slate-400 max-w-2xl mx-auto" data-i18n="skills.subtitle">Tecnologías y metodologías con las que trabajo a diario.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="reveal glass glass-hover rounded-2xl p-6 border border-slate-800/80">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                <i data-lucide="code" class="w-4 h-4 text-emerald-400"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white" data-i18n="skills.cat1">Lenguajes & Frameworks</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-badge badge text-xs px-3 py-1.5 rounded-lg font-medium"><i class="devicon-kotlin-plain colored"></i> Kotlin</span>
+              <span class="tech-badge badge text-xs px-3 py-1.5 rounded-lg font-medium"><i class="devicon-javascript-plain colored"></i> JavaScript (ES6+)</span>
+              <span class="tech-badge badge-blue text-xs px-3 py-1.5 rounded-lg font-medium"><i class="devicon-react-original colored"></i> React</span>
+              <span class="tech-badge badge-blue text-xs px-3 py-1.5 rounded-lg font-medium"><i class="devicon-html5-plain colored"></i> HTML5</span>
+              <span class="tech-badge badge-blue text-xs px-3 py-1.5 rounded-lg font-medium"><i class="devicon-css3-plain colored"></i> CSS3</span>
+              <span class="tech-badge badge-cyan text-xs px-3 py-1.5 rounded-lg font-medium"><i class="devicon-tailwindcss-plain colored"></i> Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-1 glass glass-hover rounded-2xl p-6 border border-slate-800/80">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
+                <i data-lucide="wrench" class="w-4 h-4 text-cyan-400"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white" data-i18n="skills.cat2">Herramientas & Infraestructura</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-badge badge text-xs px-3 py-1.5 rounded-lg font-medium"><i class="devicon-git-plain colored"></i> Git</span>
+              <span class="tech-badge badge text-xs px-3 py-1.5 rounded-lg font-medium"><i class="devicon-github-original colored"></i> GitHub</span>
+              <span class="tech-badge badge-blue text-xs px-3 py-1.5 rounded-lg font-medium"><i class="devicon-vscode-plain colored"></i> VS Code</span>
+              <span class="tech-badge badge-blue text-xs px-3 py-1.5 rounded-lg font-medium"><i class="fa-brands fa-jira text-[#2684FF]"></i> Jira</span>
+              <span class="tech-badge badge-cyan text-xs px-3 py-1.5 rounded-lg font-medium"><i class="fa-brands fa-salesforce text-[#00A1E0]"></i> Salesforce</span>
+              <span class="tech-badge badge-cyan text-xs px-3 py-1.5 rounded-lg font-medium"><i class="fa-brands fa-zendesk text-[#03363D]"></i> Zendesk</span>
+              <span class="tech-badge badge text-xs px-3 py-1.5 rounded-lg font-medium"><i data-lucide="cloud" class="w-3 h-3"></i> <span data-i18n="skills.cloud">Conectividad Cloud</span></span>
+              <span class="tech-badge badge text-xs px-3 py-1.5 rounded-lg font-medium"><i data-lucide="file-text" class="w-3 h-3"></i> <span data-i18n="skills.logging">Device Logging</span></span>
+              <span class="tech-badge badge text-xs px-3 py-1.5 rounded-lg font-medium"><i data-lucide="satellite" class="w-3 h-3"></i> IoT/GPS</span>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-2 glass glass-hover rounded-2xl p-6 border border-slate-800/80">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+                <i data-lucide="layers" class="w-4 h-4 text-blue-400"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white" data-i18n="skills.cat3">Metodologías</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-badge badge text-xs px-3 py-1.5 rounded-lg font-medium"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Agile (Scrum)</span>
+              <span class="tech-badge badge-blue text-xs px-3 py-1.5 rounded-lg font-medium"><i data-lucide="search" class="w-3 h-3"></i> <span data-i18n="skills.troubleshoot">Troubleshooting Avanzado</span></span>
+              <span class="tech-badge badge-cyan text-xs px-3 py-1.5 rounded-lg font-medium"><i data-lucide="bug" class="w-3 h-3"></i> Debugging</span>
+              <span class="tech-badge badge text-xs px-3 py-1.5 rounded-lg font-medium"><i data-lucide="plug" class="w-3 h-3"></i> <span data-i18n="skills.api">Integración de APIs</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spoken Languages -->
+        <div class="reveal mt-12 max-w-3xl mx-auto">
+          <div class="glass rounded-2xl p-6 sm:p-8 border border-slate-800/80">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i>
+              </div>
+              <h3 class="text-base font-semibold text-white" data-i18n="lang.title">Idiomas</h3>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-sm text-slate-300 font-medium" data-i18n="lang.english">Inglés</span>
+                  <span class="text-xs text-emerald-400 font-medium" data-i18n="lang.englishLevel">Avanzado (C1)</span>
+                </div>
+                <div class="skill-bar h-1.5 rounded-full overflow-hidden"><div class="skill-fill h-full rounded-full" style="width:90%;"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-sm text-slate-300 font-medium" data-i18n="lang.spanish">Español</span>
+                  <span class="text-xs text-emerald-400 font-medium" data-i18n="lang.spanishLevel">Nativo</span>
+                </div>
+                <div class="skill-bar h-1.5 rounded-full overflow-hidden"><div class="skill-fill h-full rounded-full" style="width:100%;"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-sm text-slate-300 font-medium" data-i18n="lang.portuguese">Portugués</span>
+                  <span class="text-xs text-cyan-400 font-medium" data-i18n="lang.portugueseLevel">Intermedio (B1)</span>
+                </div>
+                <div class="skill-bar h-1.5 rounded-full overflow-hidden"><div class="skill-fill h-full rounded-full opacity-60" style="width:55%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center mb-16">
+          <span class="badge text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider" data-i18n="contact.label">Conectar</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-4 mb-4" data-i18n="contact.title">Contáctame</h2>
+          <p class="text-slate-400 max-w-2xl mx-auto" data-i18n="contact.subtitle">Abierto a nuevas oportunidades, colaboraciones y conversaciones significativas.</p>
+        </div>
+
+        <div class="reveal max-w-4xl mx-auto">
+          <div class="glass-strong rounded-2xl p-8 sm:p-12 border border-slate-800/80">
+            <div class="grid sm:grid-cols-3 gap-6 mb-10">
+              <a href="mailto:chechoct2@gmail.com" class="glass glass-hover rounded-xl p-5 text-center group">
+                <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:border-emerald-500/40 transition-colors">
+                  <i data-lucide="mail" class="w-5 h-5 text-emerald-400"></i>
+                </div>
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1" data-i18n="contact.email">Correo</p>
+                <p class="text-sm text-slate-300 font-medium break-all">chechoct2@gmail.com</p>
+              </a>
+
+              <a href="tel:+573143748589" class="glass glass-hover rounded-xl p-5 text-center group">
+                <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center group-hover:border-cyan-500/40 transition-colors">
+                  <i data-lucide="phone" class="w-5 h-5 text-cyan-400"></i>
+                </div>
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1" data-i18n="contact.phone">Teléfono</p>
+                <p class="text-sm text-slate-300 font-medium">+57 314 374 8589</p>
+              </a>
+
+              <div class="glass rounded-xl p-5 text-center">
+                <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-blue-400"></i>
+                </div>
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1" data-i18n="contact.location">Ubicación</p>
+                <p class="text-sm text-slate-300 font-medium" data-i18n="contact.locationValue">Bogotá, Colombia</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="https://github.com/chechoct2-hue" target="_blank" rel="noopener noreferrer" class="btn-outline inline-flex items-center gap-2 text-slate-300 font-medium px-6 py-3 rounded-xl w-full sm:w-auto justify-center transition-all duration-300 ease-out hover:-translate-y-0.5">
+                <i class="fa-brands fa-github text-base"></i> GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/sergio-casanova-torrado/" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 text-white font-medium px-6 py-3 rounded-xl w-full sm:w-auto justify-center transition-all duration-300 ease-out hover:-translate-y-0.5">
+                <i class="fa-brands fa-linkedin text-base"></i> LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-md bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center">
+            <span class="text-white font-bold text-xs">SC</span>
+          </div>
+          <p class="text-sm text-slate-500">&copy; 2026 Sergio Casanova. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+        </div>
+        <p class="text-xs text-slate-600" data-i18n="footer.built">Construido con precisión y pasión.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const translations = {
+      es: {
+        'nav.home': 'Inicio',
+        'nav.experience': 'Experiencia',
+        'nav.projects': 'Proyectos',
+        'nav.skills': 'Habilidades',
+        'nav.contact': 'Contacto',
+        'nav.downloadCV': 'Descargar CV',
+        'hero.available': 'Disponible para oportunidades',
+        'hero.subtitle': 'Ingeniero de Sistemas | <span class="text-gradient-subtle font-medium">Desarrollador Android</span> & Entusiasta Full-Stack',
+        'hero.bio': 'Estudiante de Ingeniería de Sistemas en sus últimos semestres con sólida experiencia en desarrollo Android (sistemas POS y plataformas bancarias), troubleshooting en la nube de alta disponibilidad e infraestructura TI. Inglés C1 con enfoque en construir soluciones móviles y Full-Stack robustas.',
+        'hero.viewWork': 'Ver Mi Trabajo',
+        'hero.getInTouch': 'Contáctame',
+        'hero.androidDev': 'Dev Android',
+        'hero.fullStack': 'Full-Stack',
+        'hero.yearsExp': 'Años de exp.',
+        'exp.label': 'Carrera',
+        'exp.title': 'Experiencia Laboral',
+        'exp.subtitle': 'Construyendo sistemas confiables en móvil, nube e infraestructura empresarial.',
+        'exp.job1.title': 'Desarrollador Android',
+        'exp.job1.badge': 'Actual',
+        'exp.job1.b1': 'Desarrollé y mantuve aplicaciones Android para sistemas POS y plataformas bancarias.',
+        'exp.job1.b2': 'Optimicé estabilidad, tiempos de respuesta y uptime en entornos de producción.',
+        'exp.job1.b3': 'Integré APIs REST seguras para validación de transacciones y sincronización con backend financiero.',
+        'exp.job1.b4': 'Trabajé bajo metodología Agile (Scrum) usando Git.',
+        'exp.job2.title': 'Ingeniero de Soporte Técnico Tier 2',
+        'exp.job2.b1': 'Soporte avanzado Tier 2 para plataformas de video-telemática Lytx y dashcams inteligentes IoT/GPS conectados a la nube para flotas en EE.UU.',
+        'exp.job2.b2': 'Analicé logs de servidores/dispositivos y resolví incidentes críticos bajo estrictas métricas SLA.',
+        'exp.job3.title': 'Pasante Desarrollador Android',
+        'exp.job3.b1': 'Mantuve apps Android operativas internas y módulos transaccionales.',
+        'exp.job3.b2': 'Realicé debugging, pruebas de validación y colaboré estrechamente con equipos QA usando Git.',
+        'proj.label': 'Portafolio',
+        'proj.title': 'Proyectos Freelance e Independientes',
+        'proj.subtitle': 'Desarrollos personales y freelance enfocados en soluciones móviles de grado producción.',
+        'proj.p1.desc': 'Aplicación Android financiera ligera y segura para monitoreo de gastos personales y presupuesto predictivo. Construida con Kotlin y Jetpack Compose, con gráficos interactivos en tiempo real, almacenamiento local encriptado y reportes PDF mensuales automatizados.',
+        'proj.p1.tag3': 'BD Encriptada',
+        'proj.p2.desc': 'App Android freelance que se empareja con hardware POS retail vía Bluetooth/UHF. Permite a pequeños negocios realizar auditorías de inventario en tiempo real, escaneo de códigos de barras con cámara y alertas automáticas de stock bajo en la nube.',
+        'proj.p2.tag3': 'Alertas Cloud',
+        'proj.p3.desc': 'Herramienta full-stack ligera que captura triggers del sistema Android local y los sincroniza con webhooks, automatizando tareas de registro administrativo para contratistas independientes.',
+        'edu.label': 'Académico',
+        'edu.title': 'Educación',
+        'edu.e1.title': 'Ingeniería de Sistemas',
+        'edu.e1.status': 'Últimos Semestres',
+        'edu.e1.date': '2022 — Presente',
+        'edu.e2.title': 'Técnico en Mantenimiento de Equipos de Cómputo y Cableado Estructurado',
+        'skills.label': 'Experiencia',
+        'skills.title': 'Habilidades Técnicas',
+        'skills.subtitle': 'Tecnologías y metodologías con las que trabajo a diario.',
+        'skills.cat1': 'Lenguajes & Frameworks',
+        'skills.cat2': 'Herramientas & Infraestructura',
+        'skills.cat3': 'Metodologías',
+        'skills.cloud': 'Conectividad Cloud',
+        'skills.logging': 'Device Logging',
+        'skills.troubleshoot': 'Troubleshooting Avanzado',
+        'skills.api': 'Integración de APIs',
+        'lang.title': 'Idiomas',
+        'lang.english': 'Inglés',
+        'lang.englishLevel': 'Avanzado (C1)',
+        'lang.spanish': 'Español',
+        'lang.spanishLevel': 'Nativo',
+        'lang.portuguese': 'Portugués',
+        'lang.portugueseLevel': 'Intermedio (B1)',
+        'contact.label': 'Conectar',
+        'contact.title': 'Contáctame',
+        'contact.subtitle': 'Abierto a nuevas oportunidades, colaboraciones y conversaciones significativas.',
+        'contact.email': 'Correo',
+        'contact.phone': 'Teléfono',
+        'contact.location': 'Ubicación',
+        'contact.locationValue': 'Bogotá, Colombia',
+        'footer.rights': 'Todos los derechos reservados.',
+        'footer.built': 'Construido con precisión y pasión.',
+        'meta.description': 'Sergio Casanova — Ingeniero de Sistemas, Desarrollador Android y entusiasta Full-Stack. Construyendo soluciones móviles y en la nube desde Bogotá, Colombia.',
+        'meta.ogTitle': 'Sergio Casanova | Ingeniero de Sistemas & Desarrollador Android',
+        'meta.ogDesc': 'Estudiante de Ingeniería de Sistemas con experiencia en desarrollo Android, troubleshooting en la nube y soluciones full-stack.',
+        'page.title': 'Sergio Casanova | Ingeniero de Sistemas & Desarrollador Android',
+        'cv.subject': 'Solicitud de CV - Sergio Casanova',
+        'cv.body': 'Hola Sergio, me gustaría solicitar una copia de tu CV.',
+      },
+      en: {
+        'nav.home': 'Home',
+        'nav.experience': 'Experience',
+        'nav.projects': 'Projects',
+        'nav.skills': 'Skills',
+        'nav.contact': 'Contact',
+        'nav.downloadCV': 'Download CV',
+        'hero.available': 'Available for opportunities',
+        'hero.subtitle': 'Systems Engineer | <span class="text-gradient-subtle font-medium">Android Developer</span> & Full-Stack Enthusiast',
+        'hero.bio': 'Systems Engineering student in his final semesters with a strong background in Android development (POS systems & banking platforms), high-availability cloud troubleshooting, and IT infrastructure. C1 English proficiency with a focus on building robust Mobile and Full-Stack solutions.',
+        'hero.viewWork': 'View My Work',
+        'hero.getInTouch': 'Get In Touch',
+        'hero.androidDev': 'Android Dev',
+        'hero.fullStack': 'Full-Stack',
+        'hero.yearsExp': 'Years exp.',
+        'exp.label': 'Career',
+        'exp.title': 'Work Experience',
+        'exp.subtitle': 'Building reliable systems across mobile, cloud, and enterprise infrastructure.',
+        'exp.job1.title': 'Android Developer',
+        'exp.job1.badge': 'Current',
+        'exp.job1.b1': 'Developed and maintained Android applications for POS systems and banking platforms.',
+        'exp.job1.b2': 'Optimized stability, response times, and uptime in production environments.',
+        'exp.job1.b3': 'Integrated secure REST APIs for transaction validation and financial backend sync.',
+        'exp.job1.b4': 'Worked under Agile (Scrum) using Git.',
+        'exp.job2.title': 'Tier 2 Technical Support Engineer',
+        'exp.job2.b1': 'Advanced Tier 2 troubleshooting for Lytx video-telematics platforms and IoT/GPS cloud-connected smart dashcams for US fleet operations.',
+        'exp.job2.b2': 'Analyzed server/device logs and resolved critical incidents under strict SLA metrics.',
+        'exp.job3.title': 'Android Developer Intern',
+        'exp.job3.b1': 'Maintained internal Android operational apps and transactional modules.',
+        'exp.job3.b2': 'Conducted debugging, validation testing, and collaborated closely with QA teams using Git.',
+        'proj.label': 'Portfolio',
+        'proj.title': 'Freelance & Independent Projects',
+        'proj.subtitle': 'Personal and freelance builds focused on mobile-first, production-grade solutions.',
+        'proj.p1.desc': 'A lightweight, secure Android financial monitoring application designed for personal expense tracking and predictive budgeting. Built with Kotlin and Jetpack Compose, featuring real-time interactive charts, local encrypted database storage, and automated monthly PDF financial reports.',
+        'proj.p1.tag3': 'Encrypted DB',
+        'proj.p2.desc': 'A freelance Android utility app that pairs with retail POS hardware via Bluetooth/UHF. Allows small business owners to perform real-time inventory auditing, barcode scanning using the device camera, and automated low-stock cloud alerts.',
+        'proj.p2.tag3': 'Cloud Alerts',
+        'proj.p3.desc': 'A lightweight full-stack companion tool that captures local Android system triggers and synchronizes them with web hooks, automating administrative logging tasks for independent contractors.',
+        'edu.label': 'Academics',
+        'edu.title': 'Education',
+        'edu.e1.title': 'B.S. in Systems Engineering',
+        'edu.e1.status': 'Final Semesters',
+        'edu.e1.date': '2022 — Present',
+        'edu.e2.title': 'IT Equipment Maintenance & Structured Cabling Tech',
+        'skills.label': 'Expertise',
+        'skills.title': 'Technical Skills',
+        'skills.subtitle': 'Technologies and methodologies I work with daily.',
+        'skills.cat1': 'Languages & Frameworks',
+        'skills.cat2': 'Tools & Infrastructure',
+        'skills.cat3': 'Methodologies',
+        'skills.cloud': 'Cloud Connectivity',
+        'skills.logging': 'Device Logging',
+        'skills.troubleshoot': 'Advanced Troubleshooting',
+        'skills.api': 'API Integration',
+        'lang.title': 'Languages',
+        'lang.english': 'English',
+        'lang.englishLevel': 'Advanced (C1)',
+        'lang.spanish': 'Spanish',
+        'lang.spanishLevel': 'Native',
+        'lang.portuguese': 'Portuguese',
+        'lang.portugueseLevel': 'Intermediate (B1)',
+        'contact.label': 'Connect',
+        'contact.title': 'Get In Touch',
+        'contact.subtitle': 'Open to new opportunities, collaborations, and meaningful conversations.',
+        'contact.email': 'Email',
+        'contact.phone': 'Phone',
+        'contact.location': 'Location',
+        'contact.locationValue': 'Bogotá, Colombia',
+        'footer.rights': 'All rights reserved.',
+        'footer.built': 'Built with precision & passion.',
+        'meta.description': 'Sergio Casanova — Systems Engineer, Android Developer & Full-Stack Enthusiast. Building robust mobile and cloud solutions from Bogotá, Colombia.',
+        'meta.ogTitle': 'Sergio Casanova | Systems Engineer & Android Developer',
+        'meta.ogDesc': 'Systems Engineering student with expertise in Android development, cloud troubleshooting, and full-stack solutions.',
+        'page.title': 'Sergio Casanova | Systems Engineer & Android Developer',
+        'cv.subject': 'CV Request - Sergio Casanova',
+        'cv.body': 'Hi Sergio, I would like to request a copy of your CV.',
+      },
+    };
+
+    let currentLang = 'es';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      localStorage.setItem('portfolio-lang', lang);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (translations[lang][key]) el.innerHTML = translations[lang][key];
+      });
+
+      document.getElementById('meta-description').setAttribute('content', translations[lang]['meta.description']);
+      document.getElementById('meta-og-title').setAttribute('content', translations[lang]['meta.ogTitle']);
+      document.getElementById('meta-og-desc').setAttribute('content', translations[lang]['meta.ogDesc']);
+      document.getElementById('page-title').textContent = translations[lang]['page.title'];
+
+      updateLangToggleUI(lang);
+    }
+
+    function updateLangToggleUI(lang) {
+      ['', '-mobile'].forEach(suffix => {
+        const esBtn = document.getElementById('lang-es' + suffix);
+        const enBtn = document.getElementById('lang-en' + suffix);
+        if (!esBtn || !enBtn) return;
+        if (lang === 'es') {
+          esBtn.classList.add('lang-active');
+          esBtn.classList.remove('text-slate-400');
+          enBtn.classList.remove('lang-active');
+          enBtn.classList.add('text-slate-400');
+        } else {
+          enBtn.classList.add('lang-active');
+          enBtn.classList.remove('text-slate-400');
+          esBtn.classList.remove('lang-active');
+          esBtn.classList.add('text-slate-400');
+        }
+      });
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === 'es' ? 'en' : 'es');
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', toggleLanguage);
+    document.getElementById('lang-toggle-mobile').addEventListener('click', toggleLanguage);
+
+    const savedLang = localStorage.getItem('portfolio-lang');
+    if (savedLang && translations[savedLang]) {
+      setLanguage(savedLang);
+    } else {
+      setLanguage('es');
+    }
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    let menuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('hidden-menu', !menuOpen);
+      mobileMenu.classList.toggle('visible-menu', menuOpen);
+      menuIcon.setAttribute('data-lucide', menuOpen ? 'x' : 'menu');
+      lucide.createIcons();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.add('hidden-menu');
+        mobileMenu.classList.remove('visible-menu');
+        menuIcon.setAttribute('data-lucide', 'menu');
+        lucide.createIcons();
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(
+      entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      }),
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (target) {
+          window.scrollTo({
+            top: target.getBoundingClientRect().top + window.scrollY - 64,
+            behavior: 'smooth',
+          });
+        }
+      });
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 100) current = section.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('text-emerald-400', link.getAttribute('href') === `#${current}`);
+        link.classList.toggle('text-slate-300', link.getAttribute('href') !== `#${current}`);
+      });
+    });
+
+    function downloadCV(e) {
+      e.preventDefault();
+      const t = translations[currentLang];
+      const mailSubject = encodeURIComponent(t['cv.subject']);
+      const mailBody = encodeURIComponent(t['cv.body']);
+      fetch('Sergio_Casanova_CV.pdf', { method: 'HEAD' })
+        .then(res => {
+          if (res.ok) {
+            const link = document.createElement('a');
+            link.href = 'Sergio_Casanova_CV.pdf';
+            link.download = 'Sergio_Casanova_CV.pdf';
+            link.click();
+          } else {
+            window.location.href = `mailto:chechoct2@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+          }
+        })
+        .catch(() => {
+          window.location.href = `mailto:chechoct2@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+        });
+    }
+
+    const nav = document.querySelector('header nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('shadow-lg', window.scrollY > 20);
+      nav.classList.toggle('shadow-black/20', window.scrollY > 20);
+    });
+  </script>
+
+</body>
+</html>
